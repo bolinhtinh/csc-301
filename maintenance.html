@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site Under Maintenance - City of Santa Clara</title>
+    <title>Site Under Maintenance</title>
     <style>
         * {
             margin: 0;
@@ -13,312 +13,294 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
-            color: #333;
+            align-items: center;
+            padding: 20px;
         }
 
-        .maintenance-container {
+        .container {
             background: white;
-            border-radius: 15px;
+            border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 40px;
             max-width: 600px;
+            width: 100%;
+            padding: 60px 40px;
             text-align: center;
-            animation: fadeIn 0.8s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .seal-container {
-            margin-bottom: 30px;
-            animation: sealBounce 2s ease-in-out infinite;
+            margin-bottom: 40px;
         }
 
-        @keyframes sealBounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .seal-svg {
+        .seal {
             width: 120px;
             height: 120px;
-            margin: 0 auto;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            margin: 0 auto 30px;
+            animation: floatSeal 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes floatSeal {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .seal svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.3));
         }
 
         h1 {
-            color: #1e3c72;
-            font-size: 32px;
-            margin-bottom: 10px;
-            font-weight: 600;
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
         }
 
-        .subtitle {
-            color: #666;
-            font-size: 18px;
-            margin-bottom: 25px;
-            font-weight: 500;
-        }
-
-        .maintenance-message {
-            color: #555;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .loading-container {
+        .rotating-logo-container {
             margin: 40px 0;
+            height: 80px;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
         }
 
-        .loading-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            animation: pulse 1.4s ease-in-out infinite;
+        .rotating-logo {
+            width: 60px;
+            height: 60px;
+            animation: rotateLogo 2s linear infinite;
+            display: inline-block;
         }
 
-        .loading-dot:nth-child(1) {
-            animation-delay: 0s;
-        }
-
-        .loading-dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .loading-dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 0.4;
-                transform: scale(0.8);
+        @keyframes rotateLogo {
+            from {
+                transform: rotate(0deg);
             }
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
+            to {
+                transform: rotate(360deg);
             }
+        }
+
+        .rotating-logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+        }
+
+        .status-message {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .contact-section h2 {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .contact-item {
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .contact-item strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .office-hours {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0f0;
+        }
+
+        .office-hours strong {
+            color: #333;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .hours-list {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .map-link:hover {
+            background: #764ba2;
         }
 
         .loading-text {
-            color: #1e3c72;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .contact-info {
-            background: #f5f5f5;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 30px;
-            border-left: 4px solid #2a5298;
-        }
-
-        .contact-info h3 {
-            color: #1e3c72;
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-
-        .contact-info p {
-            color: #666;
-            font-size: 14px;
-            margin: 5px 0;
-        }
-
-        .estimated-time {
-            color: #2a5298;
-            font-weight: 600;
-            font-size: 15px;
-            margin-top: 8px;
-        }
-
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #e0e0e0;
             color: #999;
-            font-size: 12px;
+            font-size: 0.9em;
+            margin-top: 30px;
         }
 
-        .footer-text {
-            margin: 5px 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .maintenance-container {
-                padding: 30px 20px;
-                margin: 20px;
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px;
             }
 
             h1 {
-                font-size: 26px;
+                font-size: 1.8em;
             }
 
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .maintenance-message {
-                font-size: 15px;
-            }
-
-            .seal-svg {
+            .seal {
                 width: 100px;
                 height: 100px;
             }
-        }
 
-        @media (max-width: 480px) {
-            .maintenance-container {
-                padding: 25px 15px;
-                margin: 15px;
-                border-radius: 10px;
-            }
-
-            h1 {
-                font-size: 22px;
-            }
-
-            .subtitle {
-                font-size: 14px;
-            }
-
-            .maintenance-message {
-                font-size: 14px;
-            }
-
-            .seal-svg {
-                width: 80px;
-                height: 80px;
-            }
-
-            .contact-info {
-                padding: 15px;
-            }
-
-            .contact-info h3 {
-                font-size: 14px;
-            }
-
-            .contact-info p {
-                font-size: 13px;
+            .contact-section {
+                font-size: 0.9em;
             }
         }
     </style>
 </head>
 <body>
-    <div class="maintenance-container">
-        <!-- City of Santa Clara Seal -->
+    <div class="container">
         <div class="seal-container">
-            <svg class="seal-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer Circle -->
-                <circle cx="100" cy="100" r="95" fill="none" stroke="#1e3c72" stroke-width="3"/>
-                <circle cx="100" cy="100" r="88" fill="none" stroke="#2a5298" stroke-width="1"/>
-
-                <!-- Inner Circle Background -->
-                <circle cx="100" cy="100" r="85" fill="#f5f5f5"/>
-
-                <!-- Mission Building (Simplified) -->
-                <!-- Base -->
-                <rect x="70" y="95" width="60" height="50" fill="#d4a574" stroke="#8b6f47" stroke-width="1"/>
-
-                <!-- Roof/Bell Tower -->
-                <path d="M 70 95 L 100 65 L 130 95" fill="#c17b44" stroke="#8b6f47" stroke-width="1"/>
-
-                <!-- Bell in Tower -->
-                <circle cx="100" cy="75" r="6" fill="#ffd700" stroke="#b8860b" stroke-width="0.5"/>
-
-                <!-- Cross on top -->
-                <line x1="100" y1="60" x2="100" y2="50" stroke="#8b6f47" stroke-width="1.5"/>
-                <line x1="95" y1="55" x2="105" y2="55" stroke="#8b6f47" stroke-width="1.5"/>
-
-                <!-- Door -->
-                <rect x="93" y="110" width="14" height="30" fill="#5d4e37" stroke="#3d2817" stroke-width="1"/>
-                <circle cx="100" cy="123" r="1.5" fill="#ffd700"/>
-
-                <!-- Windows -->
-                <rect x="78" y="105" width="8" height="8" fill="#87ceeb" stroke="#1e3c72" stroke-width="0.5"/>
-                <line x1="82" y1="105" x2="82" y2="113" stroke="#1e3c72" stroke-width="0.3"/>
-                <line x1="78" y1="109" x2="86" y2="109" stroke="#1e3c72" stroke-width="0.3"/>
-
-                <rect x="114" y="105" width="8" height="8" fill="#87ceeb" stroke="#1e3c72" stroke-width="0.5"/>
-                <line x1="118" y1="105" x2="118" y2="113" stroke="#1e3c72" stroke-width="0.3"/>
-                <line x1="114" y1="109" x2="122" y2="109" stroke="#1e3c72" stroke-width="0.3"/>
-
-                <rect x="78" y="125" width="8" height="8" fill="#87ceeb" stroke="#1e3c72" stroke-width="0.5"/>
-                <line x1="82" y1="125" x2="82" y2="133" stroke="#1e3c72" stroke-width="0.3"/>
-                <line x1="78" y1="129" x2="86" y2="129" stroke="#1e3c72" stroke-width="0.3"/>
-
-                <rect x="114" y="125" width="8" height="8" fill="#87ceeb" stroke="#1e3c72" stroke-width="0.5"/>
-                <line x1="118" y1="125" x2="118" y2="133" stroke="#1e3c72" stroke-width="0.3"/>
-                <line x1="114" y1="129" x2="122" y2="129" stroke="#1e3c72" stroke-width="0.3"/>
-
-                <!-- Text Arc (Simplified) -->
-                <text x="100" y="25" font-size="8" font-weight="bold" fill="#1e3c72" text-anchor="middle">
-                    CITY OF SANTA CLARA
-                </text>
-
-                <!-- Decorative Stars -->
-                <polygon points="55,100 58,106 65,106 60,111 62,118 55,113 48,118 50,111 45,106 52,106" fill="#2a5298"/>
-                <polygon points="145,100 148,106 155,106 150,111 152,118 145,113 138,118 140,111 135,106 142,106" fill="#2a5298"/>
-            </svg>
+            <div class="seal">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer circle -->
+                    <circle cx="100" cy="100" r="95" fill="none" stroke="#667eea" stroke-width="3"/>
+                    <circle cx="100" cy="100" r="90" fill="none" stroke="#667eea" stroke-width="1"/>
+                    
+                    <!-- Inner decorative circle -->
+                    <circle cx="100" cy="100" r="75" fill="#f8f9ff" stroke="#667eea" stroke-width="2"/>
+                    
+                    <!-- City text arc (top) -->
+                    <defs>
+                        <path id="topArc" d="M 50,100 A 50,50 0 0,1 150,100" fill="none"/>
+                        <path id="bottomArc" d="M 150,100 A 50,50 0 0,1 50,100" fill="none"/>
+                    </defs>
+                    
+                    <text font-size="12" font-weight="bold" fill="#667eea" letter-spacing="2">
+                        <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+                            CITY OF SANTA CLARA
+                        </textPath>
+                    </text>
+                    
+                    <!-- Center emblem -->
+                    <circle cx="100" cy="100" r="30" fill="none" stroke="#667eea" stroke-width="1.5"/>
+                    <text x="100" y="95" font-size="24" font-weight="bold" text-anchor="middle" fill="#667eea">SC</text>
+                    <text x="100" y="115" font-size="10" font-weight="bold" text-anchor="middle" fill="#667eea">IT</text>
+                </svg>
+            </div>
         </div>
 
-        <!-- Main Content -->
         <h1>Site Under Maintenance</h1>
-        <p class="subtitle">We'll be back shortly!</p>
 
-        <div class="maintenance-message">
-            <p>Our website is currently undergoing scheduled maintenance. We appreciate your patience as we work to improve your experience.</p>
+        <div class="rotating-logo-container">
+            <div class="rotating-logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rotating gear -->
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="#667eea" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="25" fill="#667eea" opacity="0.1"/>
+                    
+                    <!-- Gear teeth -->
+                    <g stroke="#667eea" stroke-width="2" fill="none">
+                        <line x1="50" y1="15" x2="50" y2="5"/>
+                        <line x1="50" y1="85" x2="50" y2="95"/>
+                        <line x1="15" y1="50" x2="5" y2="50"/>
+                        <line x1="85" y1="50" x2="95" y2="50"/>
+                        <line x1="27.5" y1="27.5" x2="20" y2="20"/>
+                        <line x1="72.5" y1="72.5" x2="80" y2="80"/>
+                        <line x1="72.5" y1="27.5" x2="80" y2="20"/>
+                        <line x1="27.5" y1="72.5" x2="20" y2="80"/>
+                    </g>
+                    
+                    <!-- Center circle -->
+                    <circle cx="50" cy="50" r="8" fill="#667eea"/>
+                </svg>
+            </div>
         </div>
 
-        <!-- Loading Animation -->
-        <div class="loading-container">
-            <div class="loading-dot"></div>
-            <div class="loading-dot"></div>
-            <div class="loading-dot"></div>
-            <span class="loading-text">Updating...</span>
+        <p class="status-message">
+            We're currently performing scheduled maintenance to improve your experience. 
+            We'll be back online shortly. Thank you for your patience!
+        </p>
+
+        <div class="contact-section">
+            <h2>IT Department Contact Information</h2>
+            
+            <div class="contact-item">
+                <strong>Department:</strong> City of Santa Clara - IT Department
+            </div>
+            
+            <div class="contact-item">
+                <strong>Email:</strong> <a href="mailto:itsupport@santaclaraca.gov">itsupport@santaclaraca.gov</a>
+            </div>
+            
+            <div class="contact-item">
+                <strong>Phone:</strong> (408) 615-2000
+            </div>
+            
+            <div class="contact-item">
+                <strong>Address:</strong><br>
+                City of Santa Clara<br>
+                1500 Warburton Avenue<br>
+                Santa Clara, CA 95050
+            </div>
+
+            <div class="office-hours">
+                <strong>Office Hours:</strong>
+                <div class="hours-list">
+                    Monday - Friday: 8:00 AM - 5:00 PM<br>
+                    Saturday - Sunday: Closed<br>
+                    Holidays: Closed
+                </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=1500+Warburton+Avenue+Santa+Clara+CA+95050" target="_blank" class="map-link">
+                View on Map
+            </a>
         </div>
 
-        <!-- Contact Information -->
-        <div class="contact-info">
-            <h3>Need Assistance?</h3>
-            <p>For urgent matters, please contact us:</p>
-            <p><strong>Email:</strong> support@santaclara.gov</p>
-            <p><strong>Phone:</strong> (408) 615-2000</p>
-            <p class="estimated-time">Expected return: Soon</p>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p class="footer-text">City of Santa Clara</p>
-            <p class="footer-text">Last updated: 2025-12-05 18:21:54 UTC</p>
-        </div>
+        <p class="loading-text">We appreciate your understanding.</p>
     </div>
 </body>
 </html>
